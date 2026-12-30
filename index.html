@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What the Sky Owes</title>
+<meta name="claude:search" content="A 3D open-world action adventure played in the browser. The sky is dying: three Titans stole the power of the Sky-Core. The player carries the last Sky-Guardian's egg between floating islands, takes back three beacons (Lightning, Pale Fire, Smoke), hatches and raises the Guardian, and decides who survives. Sword, bow, roll, grapple, glider and flying skiff, nine bosses, solid collision with every building, realistic light, grass, clouds and weather. Four graphics settings from phone to gaming PC. Works with keyboard and mouse, gamepad or touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Marcellus&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="at-title">
+<canvas id="view" aria-label="Game view"></canvas>
+
+<div id="hud" hidden>
+  <div id="stats">
+    <div class="bar hp"><i></i><b></b></div>
+    <div class="bar st"><i></i></div>
+    <div id="pal" hidden><strong></strong><span></span><div class="bar bd"><i></i></div><div id="orders"><em data-o="strike">1</em><em data-o="guard">2</em><em data-o="speak">3</em></div></div>
+  </div>
+  <div id="compass"><canvas></canvas></div>
+  <div id="where"><strong></strong><span></span></div>
+  <div id="tide"></div>
+  <div id="goal"><em>Objective</em><strong></strong><span></span></div>
+  <div id="boss" hidden><strong></strong><div class="bar"><i></i></div><span></span><div id="sync" hidden><i>You</i><i>Together</i></div></div>
+  <div id="ret"><i></i></div><div id="beat"></div><div id="lockm"></div>
+  <div id="accord"><i></i><span>F &nbsp;Joint attack</span></div>
+  <div id="mark" hidden><i></i><b></b><span></span><em></em></div>
+  <div id="fps" hidden></div>
+  <div id="use" hidden><kbd>E</kbd><span></span></div>
+  <div id="keys"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="zone"><b></b><span></span></div>
+  <div id="sub" aria-live="polite"><b></b><p></p></div>
+</div>
+<div id="floats"></div>
+<div id="vig"></div>
+<div id="fade"></div>
+
+<div id="touch" aria-hidden="true">
+  <div id="stick"><i></i></div>
+  <button data-a="attack" class="b1">Strike</button><button data-a="jump" class="b2">Jump</button><button data-a="dodge" class="b3">Roll</button><button data-a="hook" class="b4">Hook</button><button data-a="bow" class="b5">Bow</button>
+  <button data-a="strike" class="c1">Send</button><button data-a="guard" class="c2">Guard</button><button data-a="speak" class="c3">Speak</button><button data-a="joint" class="c4">Joint</button>
+  <button data-a="use" class="b6">Use</button><button data-a="sprint" class="b7">Fast</button><button data-a="sink" class="b8">Down</button>
+  <button data-a="skiff" class="t1">Skiff</button><button data-a="ride" class="t2">Ride</button><button data-a="menu" class="t3">Pause</button>
+</div>
+
+<section id="title">
+  <claude-share id="share"></claude-share>
+  <div class="mark"><h1>What the Sky Owes</h1><p>The sky is dying. Take back the three beacons. Wake the last Guardian.</p></div>
+  <div id="load" role="status"><div><i></i></div><span>Opening</span></div>
+  <div class="acts" hidden><button id="go" class="big">Begin</button><button id="cont" class="big" hidden>Continue</button><button id="set" class="big" hidden>Settings</button></div>
+  <p class="small" id="ctl"></p>
+</section>
+
+<section id="maker" hidden>
+  <div class="sheet"><h2>Who are you?</h2><p>You woke up on a falling island. You don’t remember your name. Pick one.</p>
+  <label>Name <input id="mk-name" maxlength="18" autocomplete="off" value="Ren"></label><div id="mk"></div>
+  <label class="chk"><input type="checkbox" id="mk-easy"> Gentle combat</label><label class="chk"><input type="checkbox" id="mk-fall"> Falling Sky: the sky drops every 25 minutes, whatever you do</label>
+  <button id="mk-go" class="big">Stand up</button></div>
+</section>
+
+<section id="talk" hidden><div class="box"><strong></strong><p></p><div class="opts"></div><small>Continue</small></div></section>
+<section id="rite" hidden><div class="ring"><i></i><b></b></div><p></p><div class="pips"></div></section>
+<section id="card" hidden></section>
+<section id="menu" hidden><nav></nav><div class="body"></div><button class="x" aria-label="Close menu">Close</button></section>
+<section id="pause" hidden><div class="pl"></div><div class="pp"></div></section>
+<section id="cine" hidden><p></p></section>
+
+<script src="three.min.js"></script>
+<script src="engine.js"></script>
+<script src="render.js"></script>
+<script src="trees.js"></script>
+<script src="flora.js"></script>
+<script src="people.js"></script>
+<script src="human.js"></script>
+<script src="physics.js"></script>
+<script src="world.js"></script>
+<script src="actors.js"></script>
+<script src="bosses.js"></script>
+<script src="story.js"></script>
+<script src="pause.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
