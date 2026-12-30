@@ -2,7 +2,7 @@
 
 A 3D open-world action adventure that runs in the browser. The sky is dying. Three Titans stole the power of the Sky-Core. Carry the last Sky-Guardian's egg between floating islands, take back the three beacons and wake it.
 
-To play, open the GitHub Pages link of this repository, or download the files and open `index.html`. The first load is about 25 to 40 MB, depending on the quality setting.
+**[Play it here](https://shreyansdas.github.io/What-the-Sky-Owes/)**, or download the files and open `index.html`. The first load is about 25 to 40 MB, depending on the quality setting.
 
 ## Controls
 
